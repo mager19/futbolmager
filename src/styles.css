@@ -1,1 +1,37 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @apply md:px-9 lg:px-1 xl:px-8;
+}
+
+@theme {
+  --color-cornflower-50: #f0f7fe;
+  --color-cornflower-100: #dcecfd;
+  --color-cornflower-200: #c1dffc;
+  --color-cornflower-300: #a3d2fa;
+  --color-cornflower-400: #65b0f5;
+  --color-cornflower-500: #4190f0;
+  --color-cornflower-600: #2c73e4;
+  --color-cornflower-700: #235dd2;
+  --color-cornflower-800: #234caa;
+  --color-cornflower-900: #224386;
+  --color-cornflower-950: #192a52;
+}
+
+header {
+  a {
+    color: white;
+
+    &:hover {
+      @apply text-cornflower-500;
+    }
+  }
+
+  .active {
+    @apply bg-cornflower-500 text-white;
+  }
+}

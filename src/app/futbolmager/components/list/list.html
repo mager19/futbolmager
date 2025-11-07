@@ -1,0 +1,53 @@
+<!-- Alternate Responsive Table -->
+<table class="min-w-full align-middle text-sm">
+  <!-- Table Header -->
+  <thead>
+    <tr class="border-b-2 border-neutral-100">
+      <th
+        class="min-w-[180px] px-3 py-2 text-start text-sm font-semibold tracking-wider text-neutral-700 uppercase"
+      >
+        Fecha
+      </th>
+      <th
+        class="min-w-[180px] px-3 py-2 text-start text-sm font-semibold tracking-wider text-neutral-700 uppercase"
+      >
+        Local
+      </th>
+      <th
+        class="min-w-[180px] px-3 py-2 text-start text-sm font-semibold tracking-wider text-neutral-700 uppercase"
+      >
+        Visitante
+      </th>
+      <th
+        class="px-3 py-2 text-start text-sm font-semibold tracking-wider text-neutral-700 uppercase"
+      >
+        Campeonato
+      </th>
+      <th
+        class="min-w-[100px] p-3 py-2 text-end text-sm font-semibold tracking-wider text-neutral-700 uppercase"
+      ></th>
+    </tr>
+  </thead>
+  <!-- END Table Header -->
+
+  <!-- Table Body -->
+  <tbody>
+    @for (match of matches(); track match.id) {
+    <tr class="border-b border-neutral-100 hover:bg-neutral-50">
+      <td class="p-3 text-start text-neutral-600">{{ match.utcDate }}</td>
+      <td class="p-3 font-medium text-neutral-600">{{ match.homeTeam }}</td>
+      <td class="p-3 text-start">{{ match.awayTeam }}</td>
+      <td class="p-3 font-medium flex flex-col items-start justify-center text-neutral-600 gap-1">
+        <img
+          src="{{ match.flag }}"
+          alt="{{ match.competition }}"
+          class="inline h-10 w-10 rounded-sm object-contain"
+        />
+        <span class="text-xs">{{ match.competition }}</span>
+      </td>
+    </tr>
+    }
+  </tbody>
+  <!-- END Table Body -->
+</table>
+<!-- END Alternate Responsive Table -->
